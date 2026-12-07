@@ -305,14 +305,6 @@ section{padding:38px 0 64px;scroll-margin-top:84px;}
 }
 
 /* ---------- photo placeholder (process / shop pages) ---------- */
-.photo-slot{
-  margin-top:22px;border:2px dashed var(--sky-mid);border-radius:26px;
-  background:var(--sky-pale);padding:36px 24px;text-align:center;
-  display:flex;flex-direction:column;align-items:center;gap:8px;
-}
-.photo-slot svg{width:34px;height:34px;color:#84C8EE;}
-.photo-slot b{display:block;font-family:var(--display);font-size:1rem;color:var(--teal);}
-.photo-slot p{font-size:.9rem;color:#4c7d95;max-width:38ch;margin:2px auto 0;}
 
 /* ---------- product visual (shop page) ---------- */
 .product-visual{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:8px;}
