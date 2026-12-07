@@ -56,8 +56,7 @@
      This list must match REVEAL in style.css. */
   var REVEAL = [
     '.head > *', '.egg-card', '.trio > .card', '.for-item', '.step',
-    '.calc', '.temp', '.bar-row', '.duo > *', '.form', '.contact-lines',
-    '.egg-band .egg-caption'
+    '.calc', '.temp', '.bar-row', '.duo > *', '.form', '.contact-lines'
   ].join(',');
 
   // arcs draw themselves in: normalise their length so CSS can use 1
@@ -92,6 +91,17 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
   [].forEach.call(document.querySelectorAll(REVEAL), function(el){ io.observe(el); });
+
+  /* ---- touch screens: the card passing through the middle of the screen
+     gets the same lift a mouse hover gives, so phones see it too ---------- */
+  if (window.matchMedia('(hover: none)').matches){
+    var focusIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ e.target.classList.toggle('in-focus', e.isIntersecting); });
+    }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
+    [].forEach.call(document.querySelectorAll('.egg-card, .trio > .card, .for-item'), function(el){
+      focusIO.observe(el);
+    });
+  }
 
   /* ---- pause the hero float when it's off screen ------------------------- */
   var hero = document.querySelector('.hero');
