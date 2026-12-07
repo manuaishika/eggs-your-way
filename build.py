@@ -27,6 +27,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('motion','has-menu');setTimeout(function(){{if(!window.EYW)document.documentElement.classList.remove('motion','has-menu');}},2500);</script>
 </head>
 <body>
 
@@ -35,7 +36,10 @@ HEAD = """<!DOCTYPE html>
     <a class="mark" href="index.html">
       <span>Eggs Your Way</span>
     </a>
-    <nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr">Menu</span><i></i><i></i><i></i>
+    </button>
+    <nav id="site-nav">
       <a href="index.html"{c_home}>Home</a>
       <a href="shop.html"{c_shop}>Shop</a>
       <a href="why-it-works.html"{c_why}>Why it works</a>
@@ -76,6 +80,7 @@ FOOT = """</main>
   <div class="wrap"><p class="foot-note"><a href="about.html#certifications">Certifications</a> &middot; &copy; <span id="yr">2026</span> Eggs Your Way</p></div>
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script src="motion.js"></script>
 {extra}
 </body>
 </html>
@@ -382,6 +387,7 @@ CALC_JS = """<script>
       amount=document.getElementById('amount'), caption=document.getElementById('caption'),
       pro=document.getElementById('pro'), kcal=document.getElementById('kcal'),
       dots=document.getElementById('dots');
+  var tw = (window.EYW && window.EYW.tween) || function(el,v,s){ el.textContent = v + s; };
 
   function render(){
     var n=parseInt(count.value,10);
@@ -389,13 +395,17 @@ CALC_JS = """<script>
     if(n>99) n=99;
     count.value=n;
     var d=data[kind.value];
-    amount.textContent=(n*d.ml)+' ml';
-    caption.textContent=d.name;
-    pro.textContent=Math.round(n*d.pro)+' g protein';
-    kcal.textContent=Math.round(n*d.kcal)+' kcal';
+    tw(amount, n*d.ml, ' ml');
+    if(caption.textContent!==d.name){
+      caption.textContent=d.name;
+      caption.classList.remove('swap'); void caption.offsetWidth; caption.classList.add('swap');
+    }
+    tw(pro, Math.round(n*d.pro), ' g protein');
+    tw(kcal, Math.round(n*d.kcal), ' kcal');
     amount.classList.remove('pop'); void amount.offsetWidth; amount.classList.add('pop');
-    dots.innerHTML='';
-    if(n<=12){ for(var i=0;i<n;i++) dots.appendChild(document.createElement('i')); }
+    var want = n<=12 ? n : 0;
+    while(dots.children.length>want) dots.removeChild(dots.lastChild);
+    while(dots.children.length<want){ var dot=document.createElement('i'); dot.className='in'; dots.appendChild(dot); }
   }
   document.getElementById('minus').addEventListener('click',function(){
     count.value=Math.max(1,parseInt(count.value,10)-1); render();
